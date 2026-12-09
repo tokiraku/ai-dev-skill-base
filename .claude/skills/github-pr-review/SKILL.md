@@ -26,7 +26,7 @@ Step 1でPRコンテキストを取得したら最初に、[perspective-checklis
 
 ### Step 1: PRコンテキストの取得（MCP優先）
 
-**まず GitHub MCP サーバーの有効化を試みる。** `mcp_github_*` ツールが見当たらない場合は、Claude Code の MCP 設定（`/mcp` コマンドまたは設定ファイル）で GitHub MCP サーバーが有効になっているか確認し、有効化するようユーザーに案内する。
+**まず GitHub MCP の利用可否と認証状態を確認する。** 手順は [GitHub操作ルール](../../rules/github.md) の「MCP利用判定」「認証（OAuth優先）」に従う。本スキルは読み取り操作が中心のため、Step 5 でコメントを投稿する場合を除き書き込み権限を要求しない。
 
 GitHub MCPが利用可能な場合は、**必ずMCP経由**でPR情報を取得する。
 

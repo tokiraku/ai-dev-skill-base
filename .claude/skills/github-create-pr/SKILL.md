@@ -157,7 +157,7 @@ git diff <base-branch>..HEAD
 
 #### GitHub MCP が利用可能な場合（優先）
 
-> **MCP 利用判定:** 環境に GitHub MCP が設定されている場合（`mcp_github_*` ツールが利用可能）は MCP を優先する。`mcp_github_*` ツールが見当たらない場合は、Claude Code の MCP 設定（`/mcp` コマンドまたは設定ファイル）で GitHub MCP サーバーを有効化するようユーザーに案内し、有効化を試みてから再確認する。それでも利用不可の場合は `gh` CLI にフォールバックする。
+> **MCP 利用判定・認証:** [GitHub操作ルール](../../rules/github.md) の「MCP利用判定」「認証（OAuth優先）」に従う。MCP が利用不可の場合は `gh` CLI にフォールバックする（`gh` も未認証なら `gh auth login --web` をユーザーに案内する）。
 
 ```
 mcp_github_create_pull_request を使用:
@@ -218,5 +218,5 @@ PR 作成が完了したら以下を報告する。
 - `main` / `master` への直接 PR は強調して警告する
 - `.env` / シークレットファイルが差分に含まれる場合は **PR 作成を中止** して警告する
 - Draft PR を希望するかどうかをユーザーに確認するか、コンテキストから判断する
-- GitHub MCP が利用可能かどうかを最初に確認し、可能な限り MCP を優先する
+- GitHub操作の共通ルール（MCP優先・OAuth認証・承認・シークレット）は [GitHub操作ルール](../../rules/github.md) に従う
 - ベースブランチへのプッシュが済んでいない場合は、PR 作成前にプッシュを促す

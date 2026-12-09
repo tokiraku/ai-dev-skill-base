@@ -71,6 +71,7 @@ bash scripts/setup.sh
 | ファイル | 内容 |
 |---|---|
 | `.agents/rules/code-style.md` | 命名規則・関数設計・コメント・フォーマット等の汎用コードスタイル |
+| `.agents/rules/github.md` | GitHub操作の共通ルール（MCP優先・OAuth認証・承認・ブランチ安全・投稿内容） |
 
 ---
 

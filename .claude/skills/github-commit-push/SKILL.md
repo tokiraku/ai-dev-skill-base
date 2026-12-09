@@ -132,7 +132,7 @@ git remote -v
 
 #### GitHub MCP が利用可能な場合（優先）
 
-> **MCP利用判定:** 環境にGitHub MCPが設定されている場合（`mcp_github_*` ツールが利用可能な場合）はMCPを優先する。`mcp_github_*` ツールが見当たらない場合は、Claude Code の MCP 設定（`/mcp` コマンドまたは設定ファイル）で GitHub MCP サーバーを有効化するようユーザーに案内し、有効化を試みてから再確認する。それでも利用不可の場合はローカルのgitコマンドにフォールバックする。
+> **MCP利用判定・認証:** [GitHub操作ルール](../../rules/github.md) の「MCP利用判定」「認証（OAuth優先）」に従う。MCPが利用不可の場合はローカルのgitコマンドにフォールバックする。
 
 1. `mcp_github_create_or_update_file` または該当MCPツールでコミット操作を行う
 2. MCP経由でプッシュが完了したら、コミットURLをユーザーに提示する
@@ -182,4 +182,4 @@ GitHub MCP が利用可能な場合は `mcp_github_get_commit` でコミット�
 - `.env` / シークレットファイルが変更に含まれる場合は **プッシュを中止**して警告する
 - `--force` / `--no-verify` オプションはユーザーの明示的な指示がない限り使用しない
 - `git add -A` や `git add .` は意図しないファイル（`.env`、大容量バイナリ）を含む可能性があるため、差分確認後にユーザーへ通知してから実行する
-- GitHub MCP が利用可能かどうかを最初に確認し、可能な限りMCPを優先する
+- GitHub操作の共通ルール（MCP優先・OAuth認証・承認・シークレット）は [GitHub操作ルール](../../rules/github.md) に従う
