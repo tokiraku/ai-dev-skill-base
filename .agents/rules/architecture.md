@@ -93,6 +93,9 @@ infrastructure/ ← DB実装・外部API・リポジトリ実装
 
 ## ディレクトリ構成（例）
 
+バックエンドは**境界づけられたコンテキスト（機能のまとまり）を第1階層、DDDレイヤーを第2階層**にする。
+1つの機能に関するコードが1ディレクトリ配下にまとまり、人もAIエージェントも関連コードを一度に把握できるため。
+
 ```
 src/
   frontend/           ← フロントエンドアプリ（アトミックデザイン）
@@ -103,16 +106,65 @@ src/
       templates/      ← レイアウト骨格
     pages/            ← データを流し込んだ実際のページ
     services/         ← APIクライアント
-  backend/            ← バックエンドアプリ（DDDレイヤー）
-    presentation/
-    application/
-    domain/
-      model/          ← エンティティ・値オブジェクト
-      repository/     ← リポジトリインターフェース
-      service/        ← ドメインサービス
-    infrastructure/
-      persistence/    ← リポジトリ実装（DB）
-      external/       ← 外部API実装
+  backend/            ← バックエンドアプリ（コンテキスト × DDDレイヤー）
+    <context>/        ← 境界づけられたコンテキスト（例: order/, user/）
+      presentation/
+      application/
+      domain/
+        model/        ← エンティティ・値オブジェクト
+        repository/   ← リポジトリインターフェース
+        service/      ← ドメインサービス
+      infrastructure/
+        persistence/  ← リポジトリ実装（DB）
+        external/     ← 外部API実装
+    shared/           ← 複数コンテキストで共有するもの（共通値オブジェクト・基盤設定など）
+```
+
+- コンテキスト間で他コンテキストの domain / infrastructure を直接参照しない。連携は application 層の公開インターフェース経由で行う
+- `shared/` は本当に共通のものだけに限定する（肥大化させない）
+
+---
+
+## プロジェクトドキュメント（`docs/`）
+
+実装後もAIエージェントと人が「どこに何があるか」「なぜそうしたか」を検索・参照できるよう、以下を標準構成とする。
+
+```
+docs/
+  requirements/       ← 要件定義（/requirements, /tech-requirements が生成）
+  project-charter/    ← プロジェクト憲章（/tech-requirements が生成）
+  architecture/
+    code-map.md       ← 実際のコンテキスト・モジュール一覧と責務・配置パス
+  adr/
+    NNNN-<title>.md   ← 設計判断記録（Architecture Decision Record）
+  glossary.md         ← 用語集（ユビキタス言語）
+```
+
+| ドキュメント | 内容 | 更新タイミング |
+|---|---|---|
+| `architecture/code-map.md` | コンテキスト名・責務・ディレクトリパス・主要クラス・公開API | コンテキスト/モジュールの追加・削除・責務変更時 |
+| `adr/NNNN-<title>.md` | 背景・決定内容・検討した代替案・結果（トレードオフ） | 技術選定・構成変更・ルールからの逸脱など、後から「なぜ」を問われる判断をしたとき |
+| `glossary.md` | 業務用語（日本語）・コード上の名前（英語）・定義 | 新しいドメイン概念（エンティティ・値オブジェクト等）を導入・改名したとき |
+
+### ドキュメントのルール
+
+- **事実のみを書く**: 計画や願望ではなく、実装済みの状態を書く
+- **要件ドキュメントは実装と同期させる**: 実装中に仕様が変わった場合は `docs/requirements/` も更新し、乖離を残さない
+- **ADRは追記のみ**: 決定を覆す場合は既存ADRを書き換えず、新しいADRを作成して旧ADRのステータスを `Superseded by NNNN` にする
+- **用語集の英語名はコード上の名前と一致させる**: 用語集で検索した名前でそのままコードを grep できる状態を保つ
+
+ADRのフォーマット:
+
+```markdown
+# NNNN: <決定のタイトル>
+
+- ステータス: Accepted | Superseded by NNNN
+- 日付: YYYY-MM-DD
+
+## 背景
+## 決定
+## 検討した代替案
+## 結果（トレードオフ・影響）
 ```
 
 ---
