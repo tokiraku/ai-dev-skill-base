@@ -45,11 +45,12 @@ HEADER
 # rules/*.md を名前順に結合
 if compgen -G "$RULES_DIR/*.md" > /dev/null 2>&1; then
   for rule_file in $(ls "$RULES_DIR"/*.md | sort); do
-    # フロントマター（--- で囲まれた部分）を除いて追記
+    # 先頭行が --- の場合のみフロントマターとして除去して追記する。
+    # 本文中の --- は区切り線として使われるため除去対象にしない（CRLF も考慮）。
     awk '
-      BEGIN { in_front=0; done_front=0 }
-      /^---$/ && !done_front { in_front=!in_front; if (!in_front) done_front=1; next }
-      in_front { next }
+      { line=$0; sub(/\r$/, "", line) }
+      NR==1 && line=="---" { in_front=1; next }
+      in_front { if (line=="---") in_front=0; next }
       { print }
     ' "$rule_file" >> "$COPILOT_INSTRUCTIONS"
     echo "" >> "$COPILOT_INSTRUCTIONS"
